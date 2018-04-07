@@ -1,8 +1,8 @@
-The situation assessment component represent the symbolic data with stamped predicates that compose the timeline for each parallel world state. 
+The situation assessment component represent the symbolic relations among objects and agents with stamped predicates that compose the timeline for each parallel world state. 
 
-Here is some examples : "movingFrom(robot,map)" or "isSpeakingTo(robot,human-42)"
+Here is some examples : "isMovingFrom(robot,map)" or "isSpeakingTo(robot,human-42)"
 
-The situation assessment component generate a set of predicates, however externals component can add new predicates to the Underworlds database by using the ROS services [StartPredicate]() and [EndPredicate](). The predicates generated with ROS will then be broadcast through the topics `current_predicates` and `all_predicates` (like any other predicate generated).
+The situation assessment component generate a set of predicates, however externals component can add new predicates to the Underworlds database by using the ROS services [StartPredicate]() and [EndPredicate](). The predicates generated with ROS will then be broadcast through the topics `current_predicates` and `all_predicates` (like any other predicates generated).
 
 ### The predicates list
 
