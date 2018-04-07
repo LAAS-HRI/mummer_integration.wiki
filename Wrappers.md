@@ -1,3 +1,3 @@
 In order to be aware of the robot actions, the situation assessment component need to know when the actions are triggered. For this purpose we propose you different wrappers for each low-level action of the robot : 
-* The deictic gestures package handle the [PointAt]() and LookAt]() services
-* The speech wrapper package that handle the [SpeakTo]() and Speak services
+* The deictic gestures package handle the [PointAt](https://github.com/LAAS-HRI/deictic_gestures/blob/master/srv/PointAt.srv) and [LookAt](https://github.com/LAAS-HRI/deictic_gestures/blob/master/srv/LookAt.srv) services
+* The speech wrapper package that handle the [SpeakTo](https://github.com/LAAS-HRI/speech_wrapper/blob/master/srv/SpeakTo.srv) and [Speak](https://github.com/LAAS-HRI/speech_wrapper/blob/master/srv/Speak.srv) services
