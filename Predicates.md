@@ -16,3 +16,7 @@ The situation assessment component generate a set of predicates, however externa
 * **isOnTop(X,Y)** when X bounding-box is on top of Y bounding-box
 * **isSpeakingTo(X,Y)** when X speak to Y (X and Y are agents)
 * **isLookingAt(X,Y)** when X is looking at Y (X and Y are agents at the moment)
+
+### How to subscribe to the situation assessment
+
+todo
