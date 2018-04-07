@@ -6,7 +6,7 @@ The situation assessment component generate a set of predicates, however externa
 
 ### The predicates list
 
-* isPerceived(X,Y)
+* isPerceiving(X,Y)
 * isVisibleFrom(X,Y)
 * isMovingFrom(X,Y)
 * isClose(X,Y)
