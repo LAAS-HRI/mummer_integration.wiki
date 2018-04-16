@@ -7,3 +7,4 @@ The geometric model contains the 3D meshes of the ADREAM mall first floor :
 
 The semantic model contains the representation of the ADREAM mall for first and second floor :
 ![semantic_model](https://github.com/LAAS-HRI/mummer_integration/blob/master/img/adream_semantic_gf.png)
+![semantic_model](https://github.com/LAAS-HRI/mummer_integration/blob/master/img/adream_semantic_ff.png)
