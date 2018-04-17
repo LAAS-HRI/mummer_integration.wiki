@@ -3,6 +3,7 @@ For the integration session, we have designed a simulation of a mall in order to
 * The semantic model, provided by [Ontologenius](https://github.com/sarthou/ontologenius)
 
 The shops available in these two representations are:
+
 |Name              |Full name          |Type           |
 |------------------|-------------------|---------------|
 |atm_1             |                   |atm            |
