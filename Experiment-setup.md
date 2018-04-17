@@ -3,21 +3,23 @@ For the integration session, we have designed a simulation of a mall in order to
 * The semantic model, provided by [Ontologenius](https://github.com/sarthou/ontologenius)
 
 The shops available in these two representations are:
- - atm_1
- - atm_2
- - daddys_diner
- - gina
- - h_m
- - ilopilleri
- - intersport
- - linkosuo
- - marco_polo
- - marimekko_outlet
- - pancho_villa
- - reima
- - starbucks
- - thai_papaya
- - zizzi
+|Name              |Full name          |Type           |
+|------------------|-------------------|---------------|
+|atm_1             |                   |atm            |
+|atm_2             |                   |atm            |
+|daddys_diner      |Daddy's Diner      |restaurant     |
+|gina              |Gina Tricot        |clothing store |
+|h_m               |Hennes & Mauritz   |clothing store |
+|ilopilleri        |Kahvila Ilopilleri |restaurant     |
+|intersport        |Intersport         |clothing store |
+|linkosuo          |Café Linkosuo      |restaurant     |
+|marco_polo        |Marco Polo         |clothing store |
+|marimekko_outlet  |Marimekko Outlet   |clothing store |
+|pancho_villa      |Pancho Villa       |restaurant     |
+|reima             |Reima              |clothing store |
+|starbucks         |starbucks          |restaurant     |
+|thai_papaya       |Thai Papaya        |restaurant     |
+|zizzi             |Zizzi              |clothing store |
 
 The geometric model contains the 3D meshes of the ADREAM mall first floor :
 ![geometric_model](https://github.com/LAAS-HRI/mummer_integration/blob/master/img/adream_env.png)
