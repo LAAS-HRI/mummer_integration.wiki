@@ -21,6 +21,10 @@ The shops available in these two representations are:
 |starbucks         |starbucks          |restaurant     |
 |thai_papaya       |Thai Papaya        |restaurant     |
 |zizzi             |Zizzi              |clothing store |
+|burger_king       |burger king        |restaurant     |
+|hairstore         |hairstore          |hairdresser    |
+|hiustalo          |CM Hiustalo        |hairdresser    |
+|funpark           |funpark            |amusement park |
 
 The geometric model contains the 3D meshes of the ADREAM mall first floor :
 ![geometric_model](https://github.com/LAAS-HRI/mummer_integration/blob/master/img/adream_env.png)
