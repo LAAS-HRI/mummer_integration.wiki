@@ -81,3 +81,7 @@ costs: [7.2, 7.2, 7.2, 4.16, 6.0]
 
 goals: [burger_king, burger_king, burger_king, burger_king, burger_king]
 ```
+
+***
+**For more complex use, refer to the [readme](https://github.com/LAAS-HRI/semantic_route_description/blob/master/README.md) package file.**
+***
