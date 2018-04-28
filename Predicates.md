@@ -32,4 +32,4 @@ And two other topics are used to broadcast the geometric data :
 
 ### How to start and end facts from an external component with ros services
 
-The situation assessment component generate a set of predicates, however externals component can add new predicates to the Underworlds server by using the ROS services [StartPredicate]() and [EndPredicate](). The predicates generated with ROS will then be broadcast through the topics `current_predicates` and `all_predicates` (like any other predicates generated).
+The situation assessment component generate a set of predicates, however externals component can add new predicates to the Underworlds server by using the ROS services [StartPredicate]() and [EndPredicate](). The predicates generated with ROS will then be broadcast through the topics `current_predicates` and `all_predicates`
