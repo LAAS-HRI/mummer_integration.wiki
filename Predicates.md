@@ -2,8 +2,6 @@ The situation assessment component represent the symbolic relations among object
 
 Here is some examples : "isMoving(robot)" or "isSpeakingTo(robot,human-42)"
 
-The situation assessment component generate a set of predicates, however externals component can add new predicates to the Underworlds server by using the ROS services [StartPredicate]() and [EndPredicate](). The predicates generated with ROS will then be broadcast through the topics `current_predicates` and `all_predicates` (like any other predicates generated).
-
 ### The predicates list
 
 * **isPerceiving(X,Y)** when X perceive Y (given by perception, when the robot perceive a human, a predicate is generated)
@@ -31,3 +29,7 @@ Two topics are used to broadcast the symbolic data :
 And two other topics are used to broadcast the geometric data : 
 * `<world>/objects` for the objects in the given world
 * `<world>/agents` for the agents in the given world
+
+### How to start and end facts from an external component with ros services
+
+The situation assessment component generate a set of predicates, however externals component can add new predicates to the Underworlds server by using the ROS services [StartPredicate]() and [EndPredicate](). The predicates generated with ROS will then be broadcast through the topics `current_predicates` and `all_predicates` (like any other predicates generated).
