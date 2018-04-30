@@ -7,5 +7,7 @@ The navigation part provides two action servers that provides human-aware naviga
 4. Build the docker image. `cd /path/to/mummer_integration/navigation/ && docker build -t navigation:navigation .` (may require sudo depending on your docker configuration) It will take time.
 5. Once the image has been successfully built, run a container with network access (may be a security concern). `docker run --net=host -e ROS_MASTER_URI=${ROS_MASTER_URI} navigation:navigation`
 
+6. To call provided services you need to install `move_base_msgs` ROS package. `sudo apt-get install ros-$(rosversion -d)-move-base-msgs`
+
 Now navigation container is up and running you should be able to use the [[approach action server|ApproachTask]] and the [[human aware navigation action server|NavigationTask]].
 
