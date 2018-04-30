@@ -1,7 +1,5 @@
 # Usage prerequisites
-Install `move_base_msgs` ROS package.
-
-`sudo apt-get install ros-$(rosversion -d)-move-base-msgs`
+Follow the [[installation instructions|Navigation]]
 
 # Usage
 
