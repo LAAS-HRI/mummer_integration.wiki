@@ -186,7 +186,10 @@ max distance: will define the maximum distance that the robot could do from its 
 
 Compute how far is the actual position of the human from the ```human_position``` given by the pointing planner. 
 If it is less than a given treshold, we consider that he should not move.
-If it is higher, we consider that the human should move.
+If it is higher, we consider that the human should move and we call PointAtHumanFuturePlace.
+
+There is some special case that should be handled:
+* what if the ```human_position``` is the ```actual robot_position?```
 
 ````
 parameters:
@@ -194,6 +197,7 @@ treshold
 ````
 
 ## STEP 8: PointAtHumanFuturePlace 
+
 
 
 ## STEP X: GetRoutePlace 
