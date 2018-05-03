@@ -75,14 +75,21 @@ Here is a list of functions or information that should be made available all alo
 
 
 
-## STEP 1: Chat between the robot and the human
+## STEP 0: Approach
 
 The robot chooses a person to interact with. Two choices: the person is well placed and the robot begin the interaction ; the robot has to make a move to approach the person.
 
 ````
-« Hello robot, what’s your name? »
-« i’m ready »
+Approach( ?? check parameters)
 ````
+
+## STEP 1: Chat between the robot and the human
+
+````
+« Hello robot, what’s your name? »
+« i’m ready »
+````
+
 
 ## STEP 2: The human asks something to the robot.
 
@@ -215,6 +222,17 @@ Else
 
 **Pending questions:**
 Does the robot need to turn to point? Is there any case where it is possible? Or is it not possible?
+
+## STEP 9: MoveToPos
+ 
+The robot moves to the position given by the pointing planner
+```
+MoveToPos(6DPos target_robot_position)
+
+OUTPUTS:
+SUCCESS -> we continue
+FAILED -> we stop
+```
 
 ## STEP X: GetRoutePlace 
 
