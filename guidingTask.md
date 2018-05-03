@@ -394,5 +394,7 @@ Perspective taking saliency
   * check if the pointing position would be better if we show a position higher than the one we give
   * check to point at the floor
 
+* 
+
 === to add:
 * check the pointing position of the robot, it is not really good for now
