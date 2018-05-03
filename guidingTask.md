@@ -1,0 +1,221 @@
+# Available data structures
+
+## Topology and Semantic explanation:
+
+Concerning the semantic and the topology, data structures are stored in an ontology:
+https://github.com/LAAS-HRI/semantic_route_description/blob/master/files/place_description.owl
+there you will find how would be described the concept of place, path and region.
+
+and the elements are stored in the following ontology:
+https://github.com/LAAS-HRI/semantic_route_description/blob/master/files/adream_mall.owl
+there you will find the description of each places (incl. shop), paths, and regions.
+
+e.g. door_h20 description
+```
+(door_h20 isA door)
+(door_h20 isAlong os_exp_1)
+(door_h20 isAlong os_hall)
+(door_h20 hasAtRight marco_polo)
+(door_h20 isAtLeftOfPath gf_walkway_1)
+(door_h20 isIn adream_experiment_room)
+(door_h20 isIn adream_hall)
+(door_h20 lang « door »)
+```
+
+human understandable + human readable + synonym
+
+door description
+```
+(door subClassOf interface)
+```
+
+interface description
+```
+(interface subClassOf place)
+(interface disjointWith shop)
+```
+
+
+## Here is a informal description:
+
+Basic entities (from The spatial semantic hierarchy, Benjamin Kuipers (1999) )
+* Place : dimension 0  (ex: a shop or a door)
+* Path : dimension 1 (ex: a corridor)
+* Region : dimension 2 (ex: a hall)
+* Region: One region is connected to another by at least one interface. 
+* Interface: An interface connects only two regions. Examples of interface: door, stairs, elevator, escalator 
+* Corridor: 
+* * corridors have at least:
+two edges 
+a beginning (begin)
+an end 
+an edge and an end / beginning can be at the same place, they are then described as being the same 
+two corridors intersect with an intersection that belongs to both corridors 
+Open space (openspace) is defined as a particular type of path. They can be seen as a "potato-shaped" describing the outline of the open space. It materializes the possibility of turning around the room of the glance without having to go through a definite path to go to one of its points. Open space has no end, no beginning, no end. Open spaces may have intersections with other open spaces or corridors. 
+Places (shops, intersections, beginning, end, ...) are defined as being along one or more paths. 
+Persona type: 
+Concerning the person the robot will interact with, we propose to define different types: the average person, the person with a stroller (disabled), the elderly person, the young, the person who knows the place (knowing), the person who does not know the place (notKnowing). 
+These will be described in the semantic route description as: lambda, knowing, notKnowing, disabled, disabled_knowing, disabled_, notKnowing, young, young_knowing, young_ notKnowing, old, old_knowing, old_ notKnowing.
+This information will be used to setup 5 criteria: accessibility, saliency, security, comfort, explicability. Each criterion also has its opposite. For now, only these criteria are described in the ontology https://github.com/LAAS-HRI/semantic_route_description/blob/master/files/route_cost.owl
+We plan to make the link between criteria and person types also in the ontology in the future.
+Previous Knowledge (not yet implemented, to be discussed):
+We propose to be able to take into account an array of Places that would describe information that could have been gathered by the dialog concerning the person knowledge about the environment.
+
+
+
+ALL along the interaction
+
+Here is a list of functions or information that should be made available all along the interaction:
+DIALOG: In addition to the management of the dialog itself, it would be interesting to have a measure of the interaction quality (does the human « play the game » or not?) It has to be decide if this « interaction quality » measurement would come from only from the dialog or/and other components => have to integrate it to the actual robot, but there are features that can help Christian will send a paper
+People categorization around the robot: passer-by, spectator, interaction candidate
+
+
+
+
+STEP 1: Chat between the robot and the human
+
+The robot chooses a person to interact with. Two choices: the person is well placed and the robot begin the interaction ; the robot has to make a move to approach the person.
+
+« Hello robot, what’s your name? »
+« i’m ready »
+
+STEP 2: The human asks something to the robot.
+
+The human asks something to the robot. Here, we will assume it will ask for route description
+
+DIALOG management
+« I want to buy shoes »
+« I want to find a restaurant »
+
+OUTPUTS:
+String shop_name (or place_name)
+String persona_type
+Array of string (tobedefined) previous_knowledge
+
+
+RESULT: launch of the guiding action server
+
+STEP 3: GetRouteRegion
+
+This service will give you a route between two regions.
+https://github.com/LAAS-HRI/semantic_route_description
+It has to be noticed that this Route is at region level, not at place level. The idea is to be able to give a first high level description of the path.
+
+string from
+string to
+string persona
+bool signpost
+---
+Route[] routes
+float32[] costs
+string[] goals]
+
+
+$ rosservice call /semantic_route_description/get_route_region "{from_: 'robot_infodesk', to: 'burger_king', persona: 'lambda', signpost: true}"
+
+routes:
+  -
+    route: [adream_experiment_room]
+  -
+    route: [adream_experiment_room, door_C, outside, ff_door_1, first_floor]
+  -
+    route: [adream_experiment_room, door_D, outside, ff_door_1, first_floor]
+  -
+    route: [adream_experiment_room, door_E, outside, ff_door_1, first_floor]
+  -
+    route: [adream_experiment_room, door_h20, adream_hall, elevator_1, first_floor]
+  -
+    route: [adream_experiment_room, door_h20, adream_hall, stairs_1, first_floor]
+
+costs: [1.0, 7.2, 7.2, 7.2, 4.16, 6.0]
+
+goals: [burger_king_signpost_1, burger_king, burger_king, burger_king, burger_king, burger_king]
+
+
+STEP 4: Choose a Route
+
+It would be possible to choose the best route given supplementary criterion, e.g. geometric one (this route is shorter than the other one).
+For now, we choose the one with the lowest cost from the service get_route_region.
+
+
+STEP 5: Verbalize Route
+
+We have for now, a very simple system to verbalize this route.
+
+If we are already in the first region of the route: « The shop_name is nearby, would you like me to show you the shop? »
+
+If we are not in the same region. We call RouteVerbalization(robot_place, shop_name). « It’s not here. » RouteVerbalization result « Would you like me to show you the way to go to the shop? »
+
+
+
+STEP 6: Pointing Planner
+
+INPUTS: [String shop_to_go (optional), String first_interface_in_the_route (optional), tf person_frame]
+
+OUTPUTS: [6DPos robot_position, 6DPos human_position, Array places_to_point]
+
+with places_to_point will be the list of visible elements regarding the inputs (shop_to_go, first_interface_in_the_route)
+
+if (shop_to_go and first_interface_in_the_route)
+	=> [6DPos robot_position, 6DPos human_position, Array places_to_point]
+		with: 
+			places_to_point[0]: 
+				how to point first_interface_in_the_route if possible or empty
+			places_to_point[1]: 
+				if places_to_point[0]!=void and cost(TBD)<threshold
+					how to point shop_to_go if possible or empty
+
+
+
+if (shop_to_go or first_interface_in_the_route)
+	=> [6DPos robot_position, 6DPos human_position, Array places_to_point]
+		with: 
+			places_to_point[0]: 
+				how to point (shot_to_go or first_interface_in_the_route) if possible or empty
+	
+
+parameters: 
+visibility treshold: will define from which size we consider an object visible in the viewpoint
+max distance: will define the maximum distance that the robot could do from its starting point	
+
+
+STEP 7: Should human move 
+
+compute if the actual position of the human 
+
+STEP 8: PointAtHumanFuturePlace 
+
+
+STEP X: GetRoutePlace 
+
+This function will give a more detailed route based on places.
+
+$ rosservice call /semantic_route_description/get_route "{from_: 'robot_infodesk', to: 'burger_king', persona: 'lambda'}"
+
+routes:
+  -
+    route: [robot_infodesk, os_exp_1, gf_ww1_os1_intersection, gf_walkway_1, door_C, outside,
+  ff_door_1, ff_corridor_4, burger_king]
+  -
+    route: [robot_infodesk, os_exp_1, gf_ww2_os1_intersection, gf_walkway_2, door_D, outside,
+  ff_door_1, ff_corridor_4, burger_king]
+  -
+    route: [robot_infodesk, os_exp_1, door_E, outside, ff_door_1, ff_corridor_4, burger_king]
+  -
+    route: [robot_infodesk, os_exp_1, door_h20, os_hall, elevator_1, ff_corridor_3, ff_c34_intersection,
+  ff_corridor_4, burger_king]
+  -
+    route: [robot_infodesk, os_exp_1, door_h20, os_hall, stairs_1, ff_corridor_3, ff_c34_intersection,
+  ff_corridor_4, burger_king]
+
+costs: [12.96, 12.96, 10.08, 7.5, 10.8]
+
+goals: [burger_king, burger_king, burger_king, burger_king, burger_king]
+
+
+
+Get the region where the shop (the place) is and then
+Get all the shops for a region
+
+Perspective taking saliency
+
