@@ -70,6 +70,8 @@ Here is a list of functions or information that should be made available all alo
 
 * DIALOG: In addition to the management of the dialog itself, it would be interesting to have a measure of the interaction quality (does the human « play the game » or not?) It has to be decide if this « interaction quality » measurement would come from only from the dialog or/and other components => have to integrate it to the actual robot, but there are features that can help Christian will send a paper
 
+* the robot should listen all the time to the human reaction e.g. if the human says it's ok or ok i've seen or no, i do not see it...
+
 * People categorization around the robot: passer-by, spectator, interaction candidate
 
 
@@ -208,6 +210,7 @@ treshold
 
 **Pending questions:** There is some special case that should be handled:
 * what if the ```target_human_position``` is the ```actual_robot_position?``` -> not yet done, we can think to operate differently in that case, making the robot move before the human...
+=> for now, the robot asks the human to go to its place
 
 ## STEP 8: PointAtHumanFuturePlace 
 
@@ -220,8 +223,14 @@ Else
    ```PointAt(6DPos target_human_position)``` (+ add a temporisation ?)
 ```
 
++ ajouter "have you see you see you.."
+
 **Pending questions:**
 Does the robot need to turn to point? Is there any case where it is possible? Or is it not possible?
+
+**Test to do:**
+If the human does not reach the position, test that the system do answer differently.
+the robot waits and then do the task
 
 ## STEP 9: MoveToPos
  
@@ -235,6 +244,9 @@ OUTPUTS:
 SUCCESS -> we continue
 FAILED -> we stop
 ```
+
+**Test to do:**
+do a case where the robot has to move more
 
 ## STEP 10: SelectLandmark
 
@@ -291,6 +303,14 @@ INPUTS: 6DPos landmark_position
 
 OUTPUTS: 
 ```
+
+**Test to do:**
+Check if the system reacts if the robot detects that the human has seen
+
+
+**Pending requests**
+If the human says: "oh yes i've seen it!" or "it's ok" before the robot asks.
+If the human says: "no i do not see it!" whereas the robot has detected that he has seen it.
 
 ## STEP BY STEP 
 
