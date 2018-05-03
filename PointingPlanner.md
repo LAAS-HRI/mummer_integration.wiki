@@ -60,4 +60,5 @@ Errors message that can occur during the service/action call
 | | | check the localisation of the agents, their names, tf,... |
 | "no valid pointing solution found. Try to relax the constraint parameters" | the planner couldn't find a solution respecting the constraints | Try to relax the constraint parameters: env_box, parameters of the pointing_planner |
 | | | You can't always get what you want 
+| | | Check the environment description matches the real one (p3d file, visibility grid) |
 | ... | | |
