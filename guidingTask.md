@@ -227,12 +227,94 @@ Does the robot need to turn to point? Is there any case where it is possible? Or
  
 The robot moves to the position given by the pointing planner
 ```
-MoveToPos(6DPos target_robot_position)
+MoveToPos
+
+INPUTS: 6DPos target_robot_position
 
 OUTPUTS:
 SUCCESS -> we continue
 FAILED -> we stop
 ```
+
+## STEP 10: SelectLandmark
+
+At this step, both robot and human are well placed in the environment to continue the interaction. We will now select the landmark that will be point.
+
+```
+SelectLandmark
+
+INPUTS: 
+
+OUTPUTS: 
+```
+
+## STEP 11: PointNotVisible
+
+This function will point in the direction of a point that is not visible. The robot does not turn its head in this case.
+
+```
+PointNotVisible
+
+INPUTS: 6DPos target_position
+
+OUTPUTS: 
+```
+
+## STEP 12: LookAtLandmark
+
+```
+if ((isVisible Shop) and (Shop is in the actual region))
+  "look the ShopName is here" plus the robot looks where it will point
+else 
+  if ((isVisible Shop) and (Shop is not in the actual region))
+  "look to go to ShopName there,"
+    if (there is an interface)
+      "you need to go through the InterfaceName here"
+```
+
+```
+LookAtLandmark
+
+INPUTS: 
+
+OUTPUTS: 
+```
+
+## STEP 13: PointAtLandmark
+
+We point the shop or the interface. We look at the human and ask if he has seen. If no, we ask if he wants that we point another time (go back to LookAt)
+
+```
+PointAtLandmark
+
+INPUTS: 6DPos landmark_position
+
+OUTPUTS: 
+```
+
+## STEP BY STEP 
+
+Given the visibility of the shop, what will be done is the following:
+
+```
+if (notVisible shop) and (shop is not in the actual_region)
+  pointNotVisible(shop)
+  lookAtLandmark(first interface)
+  pointAtLandmark(first interface)
+
+if (Visible shop) and (shop is in the actual_region)
+  lookAtLandmark(shop)
+  pointAtLandmark(shop)
+
+if (Visible shop) and (shop is not in the actual_region)
+  lookAtLandmark(shop)
+  pointAt(shop)
+  lookAtLandmark(first interface)
+  pointAt(first interface)
+
+
+```
+
 
 ## STEP X: GetRoutePlace 
 
