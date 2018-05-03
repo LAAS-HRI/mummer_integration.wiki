@@ -394,7 +394,9 @@ Perspective taking saliency
   * check if the pointing position would be better if we show a position higher than the one we give
   * check to point at the floor
 
-* 
+* navigation:
+  * test the wheels
+  * sometimes the robot stops or is slow to find a solution or do not find a position: test with the motion capture system to know if it is the perception that blocks the system or if it is a real default of the software
 
 === to add:
 * check the pointing position of the robot, it is not really good for now
