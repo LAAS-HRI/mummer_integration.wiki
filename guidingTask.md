@@ -373,3 +373,26 @@ Get all the shops for a region
 
 Perspective taking saliency
 
+
+## Think to test cases
+
+
+* one case where only the robot has to move (it is the pointing planner that is able to compute that)
+* one case where the human move a lot and the robot waits 
+
+* two test-cases when the robot shows to the human where he has to go:
+ * the human is in the robot view point
+ * the human position is not in the robot view point (so the robot turn to see if the human has reached its position)
+
+* for the same landmark, show that the answer of the system is different and adaptable
+
+* check pointing parameters and test parameters change
+
+* the perspective taking would be difficult to use to detect if the human has seen or not, check when it works and when it does not work and think how we use this information then
+
+* pointing:
+ * check if the pointing position would be better if we show a position higher than the one we give
+ * check to point at the floor
+
+=== to add:
+* check the pointing position of the robot, it is not really good for now
