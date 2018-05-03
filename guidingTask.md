@@ -315,6 +315,15 @@ if (Visible shop) and (shop is not in the actual_region)
 
 ```
 
+## POINTING AT THE SUPERVISION LEVEL
+
+There are 4 possibilities for pointing at the supervision level:
+```
+pointAt an invisible object (we do not look at it)
+pointAt an interface
+pointAt a shop (or a landmark attached to a shop ?)
+ask to the human to move and then point
+```
 
 ## STEP X: GetRoutePlace 
 
