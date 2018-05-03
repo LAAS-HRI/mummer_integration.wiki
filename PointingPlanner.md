@@ -21,9 +21,9 @@ and launch the `pointing_planner pointing_planner_dbg.launch` file. See the [poi
 ### Planning
 You can request a planning either by a [service](https://raw.githubusercontent.com/LAAS-HRI/mummer_integration_msgs/master/srv/PointingPlanner.srv) or an [action server](https://github.com/LAAS-HRI/mummer_integration_msgs/raw/master/action/Pointing.action). They provide the same interface:
 
-~/plan (service mummer_integration_msgs/PointingPlanner)
-~/PointingPlanner (action mummer_integration_msgs/Pointing)
-**input**
+**~/plan** (service mummer_integration_msgs/PointingPlanner)  
+**~/PointingPlanner** (action mummer_integration_msgs/Pointing)  
+**input**  
 * `target_landmark` (string) name of the landmark of the place the human wants to reach
 * `direction_landmark` (string) name of the landmark the robot will use to provide route directions
 * `human` (string) id of the human
@@ -43,5 +43,21 @@ See the [pointing_planner/params/Parameters.yaml](https://github.com/LAAS-HRI/po
 
 **visibility service**
 ~/visibility_score ([pointing_planner/VisibilityScore](https://github.com/LAAS-HRI/pointing_planner/blob/master/srv/VisibilityScore.srv)): gets the visibility score from a point in space (the `agent_name` can actually be any 
-tf frame name). That is the visibility score at 360 degrees around that point: 0. means good visibility and 1. means not visible. The boolean `is_visible` returns (`score<vis_threshold`).
+tf frame name). That is the visibility score at 360 degrees around that point: 0. means good visibility and 1. means not visible. The boolean `is_visible` returns (`score<=vis_threshold`).
 
+## Visibility Grid
+The visibility of objects is not computed on line, but read from a grid. The grid is loaded from a file in [laas_models](https://github.com/LAAS-HRI/laas_models), in [move4d/data](https://github.com/LAAS-HRI/laas_models/blob/master/move4d/data/visibility_grid_bin). Recomputing the grid requires move4d_gui.
+
+## Troubleshooting
+
+### Errors
+Errors message that can occur during the service/action call
+
+| Error message | reason | fix |
+| :------------ | :----- | :-- |
+| "nDimGrid Error : out of bands in dimension" | an agent is out of the boundary of the environment | move the agents |
+| | | change the p3d_set_env_box line in the p3d file (eventually update the visibility grid to cover the new env box |
+| | | check the localisation of the agents, their names, tf,... |
+| "no valid pointing solution found. Try to relax the constraint parameters" | the planner couldn't find a solution respecting the constraints | Try to relax the constraint parameters: env_box, parameters of the pointing_planner |
+| | | You can't always get what you want 
+| ... | | |
