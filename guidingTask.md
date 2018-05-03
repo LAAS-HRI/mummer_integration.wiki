@@ -386,7 +386,7 @@ Perspective taking saliency
 
 * for the same landmark, show that the answer of the system is different and adaptable
 
-* check pointing parameters and test parameters change
+* check pointing planner parameters and test parameters change
 
 * the perspective taking would be difficult to use to detect if the human has seen or not, check when it works and when it does not work and think how we use this information then
 
