@@ -189,9 +189,15 @@ If it is less than a given treshold, we consider that he should not move.
 If it is higher, we consider that the human should move and we call PointAtHumanFuturePlace.
 
 There is some special case that should be handled:
-* what if the ```human_position``` is the ```actual robot_position?```
+* what if the ```human_position``` is the ```actual robot_position?``` -> not yet done
 
 ````
+INPUTS: [String shop_to_go (optional), String first_interface_in_the_route (optional), tf person_frame]
+
+INPUTS: [6DPos actual_human_position, 6DPos target_human_position]
+
+OUTPUTS: [Boolean YES/NO]
+
 parameters:
 treshold
 ````
