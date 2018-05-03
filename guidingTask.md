@@ -45,25 +45,25 @@ Basic entities (from The spatial semantic hierarchy, Benjamin Kuipers (1999) )
 * Region: One region is connected to another by at least one interface. 
 * Interface: An interface connects only two regions. Examples of interface: door, stairs, elevator, escalator 
 * Corridor: 
-* * corridors have at least:
-two edges 
-a beginning (begin)
-an end 
-an edge and an end / beginning can be at the same place, they are then described as being the same 
-two corridors intersect with an intersection that belongs to both corridors 
-Open space (openspace) is defined as a particular type of path. They can be seen as a "potato-shaped" describing the outline of the open space. It materializes the possibility of turning around the room of the glance without having to go through a definite path to go to one of its points. Open space has no end, no beginning, no end. Open spaces may have intersections with other open spaces or corridors. 
-Places (shops, intersections, beginning, end, ...) are defined as being along one or more paths. 
-Persona type: 
-Concerning the person the robot will interact with, we propose to define different types: the average person, the person with a stroller (disabled), the elderly person, the young, the person who knows the place (knowing), the person who does not know the place (notKnowing). 
-These will be described in the semantic route description as: lambda, knowing, notKnowing, disabled, disabled_knowing, disabled_, notKnowing, young, young_knowing, young_ notKnowing, old, old_knowing, old_ notKnowing.
-This information will be used to setup 5 criteria: accessibility, saliency, security, comfort, explicability. Each criterion also has its opposite. For now, only these criteria are described in the ontology https://github.com/LAAS-HRI/semantic_route_description/blob/master/files/route_cost.owl
+  * corridors have at least:
+    * two edges 
+    * a beginning (begin)
+    * an end 
+  * an edge and an end / beginning can be at the same place, they are then described as being the same 
+  * two corridors intersect with an intersection that belongs to both corridors 
+* Open space (openspace) is defined as a particular type of path. They can be seen as a "potato-shaped" describing the outline of the open space. It materializes the possibility of turning around the room of the glance without having to go through a definite path to go to one of its points. Open space has no end, no beginning, no end. Open spaces may have intersections with other open spaces or corridors. 
+* Places (shops, intersections, beginning, end, ...) are defined as being along one or more paths. 
+* Persona type: 
+  * Concerning the person the robot will interact with, we propose to define different types: the average person, the person with a stroller (disabled), the elderly person, the young, the person who knows the place (knowing), the person who does not know the place (notKnowing). 
+  * These will be described in the semantic route description as: lambda, knowing, notKnowing, disabled, disabled_knowing, disabled_, notKnowing, young, young_knowing, young_ notKnowing, old, old_knowing, old_ notKnowing.
+  * This information will be used to setup 5 criteria: accessibility, saliency, security, comfort, explicability. Each criterion also has its opposite. For now, only these criteria are described in the ontology https://github.com/LAAS-HRI/semantic_route_description/blob/master/files/route_cost.owl
 We plan to make the link between criteria and person types also in the ontology in the future.
-Previous Knowledge (not yet implemented, to be discussed):
-We propose to be able to take into account an array of Places that would describe information that could have been gathered by the dialog concerning the person knowledge about the environment.
+  * Previous Knowledge (not yet implemented, to be discussed): We propose to be able to take into account an array of Places that would describe information that could have been gathered by the dialog concerning the person knowledge about the environment.
 
 
+# Guiding Task
 
-ALL along the interaction
+## ALL along the interaction
 
 Here is a list of functions or information that should be made available all along the interaction:
 DIALOG: In addition to the management of the dialog itself, it would be interesting to have a measure of the interaction quality (does the human « play the game » or not?) It has to be decide if this « interaction quality » measurement would come from only from the dialog or/and other components => have to integrate it to the actual robot, but there are features that can help Christian will send a paper
@@ -72,14 +72,14 @@ People categorization around the robot: passer-by, spectator, interaction candid
 
 
 
-STEP 1: Chat between the robot and the human
+## STEP 1: Chat between the robot and the human
 
 The robot chooses a person to interact with. Two choices: the person is well placed and the robot begin the interaction ; the robot has to make a move to approach the person.
 
 « Hello robot, what’s your name? »
 « i’m ready »
 
-STEP 2: The human asks something to the robot.
+## STEP 2: The human asks something to the robot.
 
 The human asks something to the robot. Here, we will assume it will ask for route description
 
@@ -95,12 +95,13 @@ Array of string (tobedefined) previous_knowledge
 
 RESULT: launch of the guiding action server
 
-STEP 3: GetRouteRegion
+## STEP 3: GetRouteRegion
 
 This service will give you a route between two regions.
 https://github.com/LAAS-HRI/semantic_route_description
 It has to be noticed that this Route is at region level, not at place level. The idea is to be able to give a first high level description of the path.
 
+```
 string from
 string to
 string persona
@@ -109,8 +110,9 @@ bool signpost
 Route[] routes
 float32[] costs
 string[] goals]
+```
 
-
+``
 $ rosservice call /semantic_route_description/get_route_region "{from_: 'robot_infodesk', to: 'burger_king', persona: 'lambda', signpost: true}"
 
 routes:
@@ -130,7 +132,7 @@ routes:
 costs: [1.0, 7.2, 7.2, 7.2, 4.16, 6.0]
 
 goals: [burger_king_signpost_1, burger_king, burger_king, burger_king, burger_king, burger_king]
-
+``
 
 STEP 4: Choose a Route
 
