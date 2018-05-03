@@ -189,7 +189,7 @@ If it is less than a given treshold, we consider that he should not move.
 If it is higher, we consider that the human should move and we call PointAtHumanFuturePlace.
 
 There is some special case that should be handled:
-* what if the ```human_position``` is the ```actual robot_position?``` -> not yet done
+* what if the ```target_human_position``` is the ```actual_robot_position?``` -> not yet done
 
 ````
 INPUTS: [String shop_to_go (optional), String first_interface_in_the_route (optional), tf person_frame]
@@ -204,6 +204,8 @@ treshold
 
 ## STEP 8: PointAtHumanFuturePlace 
 
+* "I need you to make a few steps, you will see better, what i am about to show you. Can you go there ?"
+* Pointing ```PointAt(6DPos target_human_position)``` plus we follow the eye-gaze _(need to check what is really done)_ of the human, if we lost it the robot look at ```6DPos target_human_position```
 
 
 ## STEP X: GetRoutePlace 
