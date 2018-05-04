@@ -403,6 +403,7 @@ Perspective taking saliency
 
 * supervision:
   * would be good to call back the pointing planner when the human is placed in the environment (to catch if the human is not exactly where we tell him to go)
+  * the idea is to check that we are in a correct configuration when we have to do something (before pointing also for example)
 
 * Vision:
   * test the position we have from the vision system and the position we can have from the motion capture
@@ -410,7 +411,15 @@ Perspective taking saliency
 
 ## Tests
 
-* 
+For each test, check from several starting positions.
+
+* Test 1: the robot shows a corridor
+
+* Test 2: the robot shows something that is far but that can be seen through window
+
+* Test 3: the goal is in my field of view but i do not see it for now (eg: Burger King)
+
+* Test 4: the goal is behind me 
 
 
 
