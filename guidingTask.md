@@ -374,7 +374,7 @@ Get all the shops for a region
 Perspective taking saliency
 
 
-## Think to test cases
+## Things to do
 
 
 * one case where only the robot has to move (it is the pointing planner that is able to compute that)
@@ -392,7 +392,8 @@ Perspective taking saliency
 
 * the perspective taking would be difficult to use to detect if the human has seen or not, check when it works and when it does not work and think how we use this information then
 
-* pointing:
+* pointing "gesture" of the robot:
+  * not very good for now
   * check if the pointing position would be better if we show a position higher than the one we give
   * check to point at the floor
 
@@ -400,9 +401,16 @@ Perspective taking saliency
   * test the wheels
   * sometimes the robot stops or is slow to find a solution or do not find a position: test with the motion capture system to know if it is the perception that blocks the system or if it is a real default of the software
 
-=== to add:
-* check the pointing position of the robot, it is not really good for now
+* supervision:
+  * would be good to call back the pointing planner when the human is placed in the environment (to catch if the human is not exactly where we tell him to go)
 
+* Vision:
+  * test the position we have from the vision system and the position we can have from the motion capture
+  * do a test to show how the system works when the robot moves and when the robot's head move
+
+## Tests
+
+* 
 
 
 
