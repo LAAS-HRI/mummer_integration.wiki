@@ -386,7 +386,9 @@ Perspective taking saliency
 
 * for the same landmark, show that the answer of the system is different and adaptable
 
-* check pointing planner parameters and test parameters change
+* pointing planner:
+   * check pointing planner parameters and test parameters change
+   * perhaps we should tune the pointing planner to get more distant positions for the robot and for the human 
 
 * the perspective taking would be difficult to use to detect if the human has seen or not, check when it works and when it does not work and think how we use this information then
 
@@ -400,3 +402,8 @@ Perspective taking saliency
 
 === to add:
 * check the pointing position of the robot, it is not really good for now
+
+
+
+
+
