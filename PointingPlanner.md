@@ -61,4 +61,8 @@ Errors message that can occur during the service/action call
 | "no valid pointing solution found. Try to relax the constraint parameters" | the planner couldn't find a solution respecting the constraints | Try to relax the constraint parameters: env_box, parameters of the pointing_planner |
 | | | You can't always get what you want 
 | | | Check the environment description matches the real one (p3d file, visibility grid) |
+| | | Other inconsistencies can cause this error: human perception error,... | 
+| no joint correspondances set for robot PEPPER_ROBOT | no problem | |
+| move4d.visibilitygrid.pointingplanner.data no human set |  | if the error is before calling the planner, no problem
+| | | otherwise, check the `/pointing_planner/human_mgmt` parameters |
 | ... | | |
