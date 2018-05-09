@@ -22,7 +22,7 @@ You will find all the ROS services that you can use on [this page](https://githu
 [GUI usage](https://github.com/LAAS-HRI/mummer_integration/wiki/ontGUI)  : A graphical user interface to test ontologenius.
 
 ## Ontologies used
-
+> Right-clic then 'view image' then zoom to read classes and properties name
 #### Classes
 <img src="https://raw.githubusercontent.com/LAAS-HRI/semantic_route_description/master/img/adream_mall_class.png"> 
 
