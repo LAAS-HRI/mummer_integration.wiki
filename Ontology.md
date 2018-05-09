@@ -21,4 +21,12 @@ You will find all the ROS services that you can use on [this page](https://githu
 
 [GUI usage](https://github.com/LAAS-HRI/mummer_integration/wiki/ontGUI)  : A graphical user interface to test ontologenius.
 
+## Ontologies used
+
+#### Classes
+<img src="https://raw.githubusercontent.com/LAAS-HRI/semantic_route_description/master/img/adream_mall_class.png"> 
+
+#### Properties
+<img src="https://raw.githubusercontent.com/LAAS-HRI/semantic_route_description/master/img/adream_mall_objectProperty.png"> 
+
 [Semantic route planner](https://github.com/LAAS-HRI/mummer_integration/wiki/SemanticRoutePlanner)  and [Route description](https://github.com/LAAS-HRI/mummer_integration/wiki/RouteDescription)  : Ontologies are used for semantic route planning and route description.
