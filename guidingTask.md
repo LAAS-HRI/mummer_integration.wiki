@@ -321,6 +321,10 @@ Check if the system reacts if the robot detects that the human has seen
 If the human says: "oh yes i've seen it!" or "it's ok" before the robot asks.
 If the human says: "no i do not see it!" whereas the robot has detected that he has seen it.
 
+
+TODO:
+1) Check if the robot need to turn to do the pointing and how to do that (concurrent access between point_at and look_at)
+
 ## STEP BY STEP 
 
 Given the visibility of the shop, what will be done is the following:
