@@ -200,6 +200,7 @@ visibility treshold: will define from which size we consider an object visible i
 max distance: will define the maximum distance that the robot could do from its starting point	
 ````
 
+
 ## STEP 7: Should human move 
 
 Compute how far is the actual position of the human from the ```human_position``` given by the pointing planner. 
@@ -258,7 +259,8 @@ FAILED -> we stop
 do a case where the robot has to move more
 
 TODO:
-1) compute another time the position of the robot after the human move (need a parameter to be able to say that the human should not move anymore) 
+2) compute another time the position of the robot after the human move (need a parameter to be able to say that the human should not move anymore) 
+2 cases : whether the human has to move to a "correct" position, either it is a completely wrong one
 
 ## STEP 10: SelectLandmark
 
