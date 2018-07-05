@@ -110,6 +110,9 @@ Array of string (tobedefined) previous_knowledge
 RESULT: launch of the guiding action server
 ````
 
+TODO: 
+2) the dialog gives the shop name and ontologenius/individual find "shop name" will give the name of the shop in the system, there could be several answers, for now the first one is taken, it could be interesting to do a getrouteregion at this step to find the one that is easy to explain
+
 ## STEP 3: GetRouteRegion
 
 This service will give you a route between two regions.
@@ -143,11 +146,15 @@ costs: [1.0, 7.2, 7.2, 7.2, 4.16, 6.0]
 goals: [burger_king_signpost_1, burger_king, burger_king, burger_king, burger_king, burger_king]
 ````
 
+
 ## STEP 4: Choose a Route
 
 It would be possible to choose the best route given supplementary criterion, e.g. geometric one (this route is shorter than the other one).
 For now, we choose the one with the lowest cost from the service get_route_region.
 
+TODO: 
+1) the supervision system needs to choose one of the route and this route will be used as input for the route_verbalisation 
+2) in a second step, take signs into account (there are available in the route)
 
 ## STEP 5: Verbalize Route
 
@@ -157,6 +164,8 @@ If we are already in the first region of the route: « The shop_name is nearby,
 
 If we are not in the same region. We call RouteVerbalization(robot_place, shop_name). « It’s not here. » RouteVerbalization result « Would you like me to show you the way to go to the shop? »
 
+
+TODO: supervision system: new service available for RouteVerbalization where the route is an input parameter
 
 
 ## STEP 6: Pointing Planner
