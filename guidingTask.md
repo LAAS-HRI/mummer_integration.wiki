@@ -257,6 +257,9 @@ FAILED -> we stop
 **Test to do:**
 do a case where the robot has to move more
 
+TODO:
+1) compute another time the position of the robot after the human move (need a parameter to be able to say that the human should not move anymore) 
+
 ## STEP 10: SelectLandmark
 
 At this step, both robot and human are well placed in the environment to continue the interaction. We will now select the landmark that will be point.
