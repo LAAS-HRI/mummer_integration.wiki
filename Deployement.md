@@ -7,7 +7,7 @@ mettre ici plus précisément ce que l'on va tester exactement, comment on compt
 
 ##  modèles (cf https://goo.gl/maps/C9Ji7xraqw62 ):
   * connaître la hauteur du second étage
-  * ajouter les escalators, les ascenseurs, les poteaux...
+  * ajouter les escalators, les ascenseurs, (les poteaux => fait), les enseignes...
 
 ## Route planner 
 
